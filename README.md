@@ -4,8 +4,13 @@ Prebuilt [nullGC](https://github.com/skmp/nullGC) hw-tests DOLs. nullGC has them
 
 | File | Source |
 |---|---|
-| `smoke_*.dol` | `hw-tests/tests/smoke_*.S`, ops the interpreter already has |
-| `ext_*.dol` | `hw-tests/tests/ext_*.S`, ops it doesn't have yet |
+| `smoke_*.dol`, `ext_*.dol` | `hw-tests/tests/smoke_*.S`, `ext_*.S`, the phase 1 tests |
+| `int_*.dol` | integer arithmetic, logic, compares, divides, traps |
+| `ls_*.dol` | loads/stores, FP loads/stores, cache ops, locked cache and DMA |
+| `br_*.dol` | branches, CR ops |
+| `sys_*.dol` | exceptions, rfi, decrementer, SPRs, time base |
+| `fp_*.dol` | scalar FP and FPSCR |
+| `ps_*.dol` | paired singles, psq quantization, HID2 gating |
 
 ## How they are made
 

@@ -11,6 +11,8 @@ Prebuilt [nullGC](https://github.com/skmp/nullGC) hw-tests DOLs. nullGC has them
 | `sys_*.dol` | exceptions, rfi, decrementer, SPRs, time base |
 | `fp_*.dol` | scalar FP and FPSCR |
 | `ps_*.dol` | paired singles, psq quantization, HID2 gating |
+| `pi_*`, `vi_*`, `si_*`, `exi_*`, `dsp_*`, `ai_*`, `di_*`, `boot_*` `.dol` | phase 3 hardware blocks (interrupts, video timing and XFB, pads, EXI devices, DSP/ARAM, audio, disc drive, HLE disc boot) |
+| `di_read.gcm`, `boot_disc.gcm` | disc images of the `//ngc-gcm` tests, built by `hw-tests/tools/mkgcm.py` with the hw-tests apploader |
 
 ## How they are made
 

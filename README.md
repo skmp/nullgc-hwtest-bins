@@ -1,0 +1,20 @@
+# nullgc-hwtest-bins
+
+Prebuilt [nullGC](https://github.com/skmp/nullGC) hw-tests DOLs. nullGC has them as a submodule at `hw-tests/bins`, so its ctest can run the `hw_*` tests without a PowerPC cross compiler.
+
+| File | Source |
+|---|---|
+| `smoke_*.dol` | `hw-tests/tests/smoke_*.S`, ops the interpreter already has |
+| `ext_*.dol` | `hw-tests/tests/ext_*.S`, ops it doesn't have yet |
+
+## How they are made
+
+From a nullGC checkout, on Ubuntu 24.04 with `gcc-powerpc64-linux-gnu` (13.x) and python3:
+
+    scripts/update_hwtest_bins.sh
+
+It builds `hw-tests/` (crt0 + test body, linked by `gc.ld`, then `tools/elf2dol.py`) in a temp dir and copies the DOLs here. Then commit here and bump the submodule in nullGC.
+
+The build is reproducible: the same toolchain gives byte-identical DOLs from any checkout path. nullGC's CI job `hwtest-bins-fresh` rebuilds them and fails if they differ from the submodule.
+
+The ELFs are not kept. The DOLs hold only the loaded sections, and the result block layout is in `hw-tests/test.h`.
